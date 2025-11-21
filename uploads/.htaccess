@@ -1,0 +1,18 @@
+# Protect uploads directory
+# Allow access to images only
+<FilesMatch "\.(jpg|jpeg|png|webp)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>
+
+# Deny access to PHP files
+<FilesMatch "\.php$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# Deny directory listing
+Options -Indexes
+
+
+
